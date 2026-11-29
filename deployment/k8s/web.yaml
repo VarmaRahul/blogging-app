@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: blogging-web-deployment
+  name: web-deployment
   namespace: blogging
 spec:
   replicas: 1

@@ -13,7 +13,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: postgres-deployment
+  name: database-deployment
   namespace: blogging
 spec:
   replicas: 1
