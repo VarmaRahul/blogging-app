@@ -24,3 +24,6 @@ kubectl port-forward svc/argocd-server -n argocd 8080:443 --address 0.0.0.0 &
 
 kubectl apply -f deployment/argo-application.yaml
 kubectl get application blogging-app -n argocd
+
+
+helm lint deployment/helm/blogging-app
