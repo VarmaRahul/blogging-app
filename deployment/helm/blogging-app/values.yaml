@@ -1,0 +1,21 @@
+replicaCount: 1
+
+image:
+  repository: xedose/blogging-app
+  tag: v1.0.27
+
+db:
+  host: db
+  port: 5432
+
+gunicorn:
+  workers: 3
+  threads: 2
+
+secretName: blogging-env
+
+service:
+  type: ClusterIP
+  protocol: TCP
+  port: 8000
+  targetPort: 8000

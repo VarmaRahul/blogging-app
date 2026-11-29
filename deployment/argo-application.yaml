@@ -8,14 +8,13 @@ spec:
   source:
     repoURL: https://github.com/VarmaRahul/blogging-app.git
     targetRevision: main
-    path: deployment/k8s
+    path: deployment/helm/blogging-app
   destination:
     server: https://kubernetes.default.svc
-    namespace: blogging
+    namespace: blog
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
-      - PruneLast=true

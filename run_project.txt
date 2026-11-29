@@ -27,3 +27,4 @@ kubectl get application blogging-app -n argocd
 
 
 helm lint deployment/helm/blogging-app
+helm template blogging-app deployment/helm/blogging-app
