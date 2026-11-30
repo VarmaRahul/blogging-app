@@ -28,3 +28,22 @@ kubectl get application blogging-app -n argocd
 
 helm lint deployment/helm/blogging-app
 helm template blogging-app deployment/helm/blogging-app
+
+
+helm repo add external-secrets https://charts.external-secrets.io
+helm repo update
+helm install external-secrets external-secrets/external-secrets \
+  -n external-secrets \
+  --create-namespace \
+  --set installCRDs=true
+
+kubectl get pods -n external-secrets
+
+
+kubectl apply -f deployment/secrets/fake-secretstore.yaml
+kubectl get secretstore -n blog
+
+kubectl apply -f deployment/secrets/blogging-env-externalsecret.yaml
+
+kubectl get externalsecret blogging-env -n blog
+kubectl get secret blogging-env -n blog

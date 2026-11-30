@@ -8,6 +8,9 @@ db:
   host: db
   port: 5432
 
+postgres:
+  image: postgres:16-alpine
+
 gunicorn:
   workers: 3
   threads: 2
